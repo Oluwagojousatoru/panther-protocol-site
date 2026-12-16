@@ -1,98 +1,13 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#07070B" />
-    <meta name="description" content="Panther Protocol: hold the vibranium core to awaken the panther, then walk into the mountain with the Keeper. A fan-made interactive story." />
-    <title>Panther Protocol</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <!-- share preview -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Panther Protocol" />
-    <meta property="og:description" content="Hold the vibranium core to awaken the panther, then walk into the mountain with the Keeper." />
-    <meta property="og:url" content="https://oluwagojousatoru.github.io/panther-protocol-site/" />
-    <meta property="og:image" content="https://oluwagojousatoru.github.io/panther-protocol-site/og.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="assets/fonts/beyno.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="assets/fonts/wakandaforever-regular.otf" as="font" type="font/otf" crossorigin />
-    <script type="module" crossorigin src="./assets/index-DCd826Wv.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DzLmE114.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CnekEkOm.css">
-  </head>
-  <body>
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-
-    <main id="hud" class="hud is-loading">
-      <header class="brand">
-        <span class="brand-sub">Wakanda Systems</span>
-        <span class="brand-name">Panther Protocol</span>
-      </header>
-
-      <button id="sound" class="sound" type="button" aria-pressed="true">
-        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="sound-label">Sound on</span>
-      </button>
-
-      <button id="core-hit" class="core-hit" type="button" aria-describedby="live">
-        <span class="sr-only" id="core-label">Vibranium core. Press and hold, or hold Space, to awaken.</span>
-      </button>
-
-      <section class="readout" id="readout">
-        <div class="line line-eyebrow" id="eyebrow"></div>
-        <h1 class="line line-title" id="title"></h1>
-        <div class="line line-status" id="status"></div>
-        <div class="meter" id="meter" role="progressbar" aria-label="Core charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="meter-num" id="meter-num" aria-hidden="true">000</span>
-          <span class="meter-ticks" id="meter-ticks" aria-hidden="true"></span>
-          <span class="meter-num meter-num--max" aria-hidden="true">100</span>
-        </div>
-        <div class="line line-instruction" id="instruction"></div>
-        <div class="actions">
-          <button id="journey-open" class="replay journey-open" type="button" hidden>Enter the mountain</button>
-          <button id="replay" class="replay" type="button" hidden>Replay experience</button>
-        </div>
-        <div class="hint" id="hint" aria-hidden="true" hidden></div>
-      </section>
-
-      <!-- inside the HUD so the Keeper's subtitles can sit above the black -->
-      <div class="fade" id="fade" aria-hidden="true"></div>
-      <div class="jy" id="journey" hidden>
-        <button class="jy-exit" id="journey-exit" type="button">Return to the panther</button>
-        <div class="jy-zone" id="jy-zone" aria-hidden="true">
-          <span class="jy-num" id="jy-num"></span>
-          <div class="line jy-title" id="jy-title"></div>
-        </div>
-        <div class="jy-claws" id="jy-claws" aria-hidden="true"><span class="jy-claw"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M3 23 C2 15 4 7 11 1 C9 8 9 15 11 23 Z"/></svg></span><span class="jy-claw"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M3 23 C2 15 4 7 11 1 C9 8 9 15 11 23 Z"/></svg></span><span class="jy-claw"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M3 23 C2 15 4 7 11 1 C9 8 9 15 11 23 Z"/></svg></span><span class="jy-claw"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M3 23 C2 15 4 7 11 1 C9 8 9 15 11 23 Z"/></svg></span><span class="jy-claw"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M3 23 C2 15 4 7 11 1 C9 8 9 15 11 23 Z"/></svg></span><span class="jy-claw"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M3 23 C2 15 4 7 11 1 C9 8 9 15 11 23 Z"/></svg></span></div>
-        <div class="line jy-claw-name" id="jy-claw-name" aria-hidden="true"></div>
-        <p class="jy-sub" id="jy-sub"><span class="jy-speaker">The Keeper</span><span id="jy-sub-text"></span></p>
-        <div class="jy-hint" id="jy-hint" aria-hidden="true"><span id="jy-hint-text">Scroll to walk</span></div>
-        <div class="jy-pad" id="jy-pad">
-          <button class="jy-step" id="jy-fwd" type="button" aria-label="Walk forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
-          <button class="jy-step" id="jy-back" type="button" aria-label="Walk back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-        </div>
-        <div class="jy-end" id="jy-end" hidden>
-          <div class="line jy-end-title" id="jy-end-title" aria-label="The heart awaits"></div>
-          <p class="jy-end-note" id="jy-end-note">The rest of the journey lies deeper still.</p>
-          <button class="replay" id="jy-end-back" type="button">Return to the panther</button>
-        </div>
-      </div>
-
-      <footer class="foot">
-        <span class="foot-power">Powered by vibranium</span>
-      </footer>
-
-      <p id="live" class="sr-only" aria-live="polite"></p>
-    </main>
-
-    <div id="boot" class="boot" role="status">
-      <span class="boot-mark" aria-hidden="true"></span>
-      <span class="boot-text">Loading</span>
-    </div>
-    <noscript><p class="noscript">Panther Protocol needs JavaScript and WebGL.</p></noscript>
-
-  </body>
+<head>
+<meta charset="utf-8" />
+<title>Panther Protocol has moved</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://pantherprotocol.vercel.app/" />
+<meta http-equiv="refresh" content="0; url=https://pantherprotocol.vercel.app/" />
+<script>location.replace('https://pantherprotocol.vercel.app/' + location.search + location.hash);</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050507;color:#c9b8ff;font:15px/1.6 'Segoe UI',system-ui,sans-serif}a{color:#e6dcff}</style>
+</head>
+<body><p>Panther Protocol has moved to <a href="https://pantherprotocol.vercel.app/">pantherprotocol.vercel.app</a>.</p></body>
 </html>
